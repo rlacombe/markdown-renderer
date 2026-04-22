@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Markdown Renderer",
+  "description": "Renders .md files with beautiful formatting, including tables, code blocks, and more.",
+  "version": "1.0",
+  "content_scripts": [
+    {
+      "matches": [
+        "file://*/*.md",
+        "file://*/*.markdown",
+        "https://*/*.md",
+        "https://*/*.markdown",
+        "http://*/*.md",
+        "http://*/*.markdown"
+      ],
+      "js": ["marked.min.js", "content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end",
+      "exclude_matches": [
+        "https://github.com/*",
+        "https://gitlab.com/*",
+        "https://bitbucket.org/*"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["styles.css", "marked.min.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
